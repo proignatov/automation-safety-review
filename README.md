@@ -6,6 +6,7 @@ The package contains:
 
 - `SKILL.md`: the procedure an agent or operator should follow.
 - `references/acceptance-checks.md`: sixteen checks to adapt to the workflow under review.
+- `references/launch-time-hash-gate.md`: optional note on binding approval to the launched object, demonstrated on synthetic data only.
 
 ## How to use
 
