@@ -1,0 +1,3 @@
+Synthetic attachment for the demo campaign. Not real data from any
+client -- only to demonstrate that the gate hashes the real bytes of
+the file, not a caller-claimed field.

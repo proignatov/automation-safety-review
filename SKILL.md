@@ -1,7 +1,7 @@
 ---
 name: automation-safety-review
 description: "Use when reviewing automations before unattended use."
-version: 0.1.0
+version: 0.2.0
 author: Alexander Ignatov
 ---
 
@@ -64,6 +64,12 @@ Show the reviewer the actual destination, content, attachments, amounts, and oth
 Record who approved what, the operation identifier, limits, and expiry through the existing trusted approval mechanism. A digest can identify the approved inputs; it does not authenticate the approver.
 
 Use a frozen payload or an equivalent verified mechanism so the reviewed parameters cannot change between approval and execution. For personalized output, bind the template, data source, and allowed substitutions. Reject changes outside that agreement. Silence, rejection, expiry, or a mismatched action does not authorize execution.
+
+### Exclusion list
+
+Record, in writing, exactly what is deliberately left outside the frozen or hashed object, and why. A field left out because including it is itself a bigger risk (for example, a credential that should never be written into an approval record) is a different kind of decision than a field left out because nobody got around to adding it — write down which one it is for each entry. Each entry needs: the field or component, the reason, the named owner who accepted that reason, and a date. Assign the owner before any disagreement about it starts, not after a gap caused a problem.
+
+Review the exclusion list whenever the scope of the automation changes. An unreviewed exclusion list from an earlier, narrower version of the automation is not evidence that the same exclusions are still correct.
 
 ## 5. Plan for failure before scheduling
 
