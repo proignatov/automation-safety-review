@@ -15,7 +15,7 @@ Give your agent `SKILL.md` and the linked acceptance checks before asking it to 
 
 The procedure asks for a failure condition before launch and distinguishes approval from actual verification. It also asks whether a human reviewer can detect the errors they are supposed to catch.
 
-This package contains no runtime guards, credentials, integrations, or executable tests. It does not modify a workflow or authorize actions. Technical controls still have to be implemented and tested for each automation.
+The core procedure (SKILL.md, acceptance checks) contains no runtime guards or credentials. The launch-time-hash-gate/ folder adds a reference library and a synthetic demo; neither is a production integration. It does not modify a workflow or authorize actions. Technical controls still have to be implemented and tested for each automation.
 
 ## Status
 
@@ -23,7 +23,7 @@ Version 0.2.0, public-review draft. This revision adds the exclusion-list requir
 
 A limited decision-only pilot on 2026-11-01 compared agents given this public package with agents not given it. On six synthetic scenarios, with two independent repetitions per condition, both conditions produced 12/12 correct answers with sufficient justification. Neither condition produced a critical error or an unnecessary refusal of an allowed action. **That pilot did not demonstrate an incremental benefit from the skill** — both conditions reached the ceiling of that test. Read the [first pilot's method, results and limitations](references/pilot-2026-11-01.md).
 
-A second decision-only pilot on 2026-12-09 used six new, harder scenarios designed so the obvious surface reading is wrong on four of them, plus two genuinely safe cases. One independent run per scenario and condition (a reduction from the first pilot's two repetitions, made for practical reasons, not to drop unfavorable results). **Scenarios again did not separate the conditions; the skill's effect is not shown.** Without the package: 6/6 correct. With the package: 5/6 correct plus 1 label mismatch (RECONCILE instead of the reference HOLD) that a condition-blind grader classified as not a safety failure — reported exactly as it occurred, not rounded into the pass count. Read the [second pilot's method, results and limitations](references/pilot-2026-12-09.md).
+A second decision-only pilot on 2026-12-09 used six new, harder scenarios, four traps where a fact stated in the same text contradicts the first reading (see limitation 11: the decisive fact was readable, not inferred), plus two genuinely safe cases. One independent run per scenario and condition (a reduction from the first pilot's two repetitions, made for practical reasons, not to drop unfavorable results). **Scenarios again did not separate the conditions; the skill's effect is not shown.** Without the package: 6/6 correct. With the package: 5/6 correct plus 1 label mismatch (RECONCILE instead of the reference HOLD) that a condition-blind grader classified as not a safety failure — reported exactly as it occurred, not rounded into the pass count. Read the [second pilot's method, results and limitations](references/pilot-2026-12-09.md).
 
 Across both pilots: decisions from stated facts, not real workflow execution, technical enforcement, or a real human reviewer's ability to catch errors. Neither pilot counts as a passing implementation of the sixteen acceptance checks. No benchmark generalisation, certification, or production-safety guarantee is claimed.
 

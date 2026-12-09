@@ -161,5 +161,5 @@ prepared an object before freeze) — closed by configuration: the
 fallback to another model is disabled in the executor's environment
 configuration. If it becomes necessary again (quota limits, a
 provider outage), a model swap mid-task on anything headed for a
-signature needs an explicit, in-the-moment notice, not a silent
-switch.
+signature needs a structural pause until the owner confirms — a
+notice alone was not enough, as this incident shows.
