@@ -143,25 +143,23 @@ on the same record.
 
 **Second incident (why a live check matters, not a one-time snapshot
 at freeze).** A live suppression check (consent/deliverability status)
-was added because of two technical bounce cases — protecting against
-resending to addresses known not to work. Preparing the next campaign,
-the same new check — independent of why it was added — also excluded
-12 more addresses for a different reason: those people had an explicit
-opt-out on record from a completely different, earlier campaign. The
-draft shrank from 58 to 46 *before* signing; the approver stopped at
-that reduction and investigated before signing anything — the
-investigation showed it was not a technical bounce but a recorded
-opt-out from another campaign that the new check happened to also
-catch (it was added for one reason but checked a shared status field,
-so it caught a second, unrelated reason too). This illustrates that
-"one shared field/check covers several distinct reasons" can
-accidentally widen protection beyond its original purpose — and that
+was added because of two technical bounce cases, to avoid resending to
+addresses known not to work. Preparing the next campaign, the same
+check also surfaced opt-outs recorded through a different channel,
+which the previous pipeline never read. The draft shrank *before*
+signing; the approver stopped at that reduction and investigated
+before signing anything. The investigation showed the extra
+exclusions were not technical bounces but opt-outs held in a shared
+status field: the check was added for one reason, read a field that
+carries several, and so caught a second, unrelated reason too. This
+illustrates that "one shared field/check covers several distinct
+reasons" can widen protection beyond its original purpose, and that
 this is worth noticing and investigating *before* signing (which is
 what happened here), not writing off as a coincidence. It also
 confirms (a)/(d): the object that will actually reach signing must be
 recomputed against live data immediately before it is shown for
-approval, not once early in the pipeline — the count change itself
-(58→46) was the signal to investigate, not to sign as-is.
+approval, not once early in the pipeline. The change in the recipient
+count was the signal to investigate, not to sign as-is.
 
 ## (e) Dry run on the real object; isolation test means full assembly, not import
 
