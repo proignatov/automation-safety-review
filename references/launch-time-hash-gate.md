@@ -71,11 +71,11 @@ below with what it actually means in practice, not only as a label.
   only way to cause the effect," and the write-up should not blur that
   distinction.
 - **Degradation — found in both directions, same root cause.** (1)
-  False negative: before a live-source check existed at all, a batch
-  was sent to several recipients who had already opted out in an
-  unrelated earlier interaction, because the only suppression source
-  checked was specific to the current batch, not the authoritative
-  live record. (2) False positive: once a live-source check was
+  Blind spot: the live-source check surfaced opt-outs recorded through
+  a different channel, which the previous pipeline never read, because
+  the only suppression source it checked was specific to the current
+  batch, not the authoritative live record. (2) False positive: once
+  a live-source check was
   added, it falsely flagged several approved recipients as having
   disappeared from the source, purely because the check happened to
   look up a secondary identifying field instead of the record's
